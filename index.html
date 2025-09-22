@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="/QRgenandReader/img/icons8-qr-code-50.png" type="image/png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <link rel="stylesheet" href="/QRgenandReader/styles/style.css">
+
+    <title> QR-WebApp </title>
+
+</head>
+
+<body>
+    <div id="container">
+        <nav class="nav-bar">
+            <!-- nav-->
+            <button class="nav-gen active">
+                Generator
+            </button>
+            <button class="nav-scan">
+                Scanner
+            </button>
+        </nav>
+        <!-- Generator -->
+        <div class="generator">
+            <h1>QR Code Generator</h1>
+            <h2>Enter the text or URL you want to encode:</h2>
+            <div class="generator-form">
+                <input type="text" class="inputElement" placeholder="Enter text or URL here...">
+                <button id="gen-btn">Generate QR Code</button>
+            </div>
+            <div id="qr-code-container">
+                <img src="/QRgenandReader/img/icons8-qr-code-50.png" alt="QR Code" class="qr-code-image">
+            </div>
+            <button id="download-btn">
+                Download
+                <i class="fa-solid fa-download"></i>
+            </button>
+        </div>
+        <!-- Scanner -->
+        <div class="scanner" style="display: none;">
+            <h1>QR Code Scanner or Reader
+                <i class="fa-solid fa-camera"></i>
+                <i class="fa-solid fa-circle-stop" style="display: none;"></i>
+            </h1>
+            <form>
+                <input type="file" class="scan-input" accept="image/*" hidden>
+                <img class="qr-img" src="/QRgenandReader/img/icons8-qr-code-50.png" alt="QR Code">
+                <video></video>
+
+                <div class="content">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Upload a QR code to Scan.</p>
+                </div>
+            </form>
+
+            <div class="scanner-details">
+                <textarea disabled >https://github.com/Kujo-2005</textarea>
+                <div class="btn">
+                    <button class="close">Close</button>
+                    <button class="copy">Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/QRgenandReader/js/script.js"></script>
+    <script src="/QRgenandReader/js/generator.js"></script>
+    <script src="/QRgenandReader/js/scanner.js"></script>
+    <script src="/QRgenandReader/js/instascan.js"></script>
+    
+</body>
+
+</html>
